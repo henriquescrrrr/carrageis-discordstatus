@@ -1,0 +1,86 @@
+# DiscordStatus Configuration
+# Everything is configured right here. No web panel needed.
+
+# ─── Discord Bot ──────────────────────────────────────────────────────────────
+bot:
+  # Your bot token from https://discord.com/developers/applications
+  token: "YOUR_BOT_TOKEN_HERE"
+  # The guild (server) ID — right-click your server → Copy Server ID
+  guildId: ""
+  # The channel ID for lifecycle + status messages — right-click channel → Copy Channel ID
+  channelId: ""
+
+# ─── Server Display Info ─────────────────────────────────────────────────────
+server:
+  # The IP players see in the status embed
+  ip: "play.example.com"
+
+# ─── Features ────────────────────────────────────────────────────────────────
+features:
+  # Send lifecycle messages (starting / ready / shutdown / maintenance)
+  lifecycleMessages: true
+  # Keep a single persistent status embed that is edited (no spam)
+  statusEmbed: true
+  # Show TPS in the status embed
+  showTps: true
+
+# ─── Update Intervals (seconds) ──────────────────────────────────────────────
+intervals:
+  # How often to update the bot's presence/activity text
+  presence: 30
+  # How often to edit the persistent status embed
+  embed: 30
+  # How often to poll for maintenance mode changes
+  maintenancePoll: 3
+
+# ─── Status Message Behavior ─────────────────────────────────────────────────
+statusMessage:
+  # EDIT_EXISTING = edit one message (no spam, recommended)
+  # DELETE_AND_REPOST = delete old, post new each cycle
+  mode: "EDIT_EXISTING"
+
+# ─── Lifecycle Message Cleanup ────────────────────────────────────────────────
+lifecycle:
+  # Auto-delete lifecycle messages after X minutes (0 = never delete)
+  cleanupMinutes: 0
+
+# ─── Presence / Activity ─────────────────────────────────────────────────────
+presence:
+  # Placeholders: {online}, {max}, {tps}, {server_ip}
+  template: "with {online}/{max} players"
+
+# ─── Status Embed Design ─────────────────────────────────────────────────────
+embed:
+  title: "📊 Server Status"
+  color: "#00FF00"
+  footer: "Last updated"
+  # Optional thumbnail URL (leave empty for none)
+  thumbnailUrl: ""
+
+# ─── Lifecycle Message Templates ──────────────────────────────────────────────
+# Placeholders: {reason}, {server_ip}, {online}, {max}
+templates:
+  starting:
+    title: "🔄 Server Starting"
+    description: "The Minecraft server is starting up..."
+    color: "#FFA500"
+  ready:
+    title: "✅ Server Online"
+    description: "The Minecraft server is now open and ready to play!"
+    color: "#00FF00"
+  stopping:
+    title: "❌ Server Closing"
+    description: "The Minecraft server is shutting down."
+    color: "#FF0000"
+  maintenance-on:
+    title: "🔧 Maintenance Mode Enabled"
+    description: "The server is now in maintenance mode.\n**Reason:** {reason}"
+    color: "#FF8C00"
+  maintenance-off:
+    title: "✅ Maintenance Mode Disabled"
+    description: "The server is no longer in maintenance mode. Welcome back!"
+    color: "#00FF00"
+
+# ─── Language ─────────────────────────────────────────────────────────────────
+# pt_PT (padrão) ou en_US
+language: "pt_PT"

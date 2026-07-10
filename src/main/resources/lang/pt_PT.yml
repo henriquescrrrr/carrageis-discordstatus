@@ -1,0 +1,74 @@
+# DiscordStatus - Português (PT) Language File
+prefix: "&8[&bDiscordStatus&8]&r "
+
+# Console messages
+console:
+  enabled: "DiscordStatus ativado com sucesso!"
+  disabled: "DiscordStatus desativado."
+  reload-success: "Configuração recarregada do config.yml."
+  bot-starting: "A iniciar o bot Discord..."
+  bot-connected: "Bot Discord conectado como {bot_name}!"
+  bot-disconnected: "Bot Discord desconectado."
+  bot-error: "Erro no bot Discord: {error}"
+  token-missing: "Token do bot não configurado no config.yml. Define bot.token e faz /discordstatus reload"
+  channel-missing: "Channel ID não configurado no config.yml. Define bot.channelId e faz /discordstatus reload"
+  maintenance-reflection: "A usar API de reflexão para deteção de manutenção."
+  maintenance-file: "A usar state.yml como método alternativo para deteção de manutenção."
+  maintenance-none: "Nenhum plugin de manutenção detetado. Funcionalidades de manutenção desativadas."
+
+# In-game admin messages
+commands:
+  no-permission: "&cNão tens permissão para usar este comando."
+  reloading: "&eA recarregar..."
+  reload-success: "&aConfiguração do DiscordStatus recarregada!"
+  reload-fail: "&cFalha ao recarregar configuração: {error}"
+  status-sent: "&aEmbed de estado enviado/atualizado no Discord."
+  test-sent: "&aMensagem de teste enviada para o canal Discord."
+  bot-not-connected: "&cO bot não está conectado."
+  usage: "&eUso: /discordstatus <reload|status|test>"
+  unknown: "&cSubcomando desconhecido. Usa: reload, status, test"
+
+# Discord bot messages (used as fallback if config.yml templates are missing)
+discord:
+  lifecycle:
+    starting:
+      title: "🔄 Servidor a Iniciar"
+      description: "O servidor Minecraft está a iniciar..."
+      color: "#FFA500"
+    ready:
+      title: "✅ Servidor Online"
+      description: "O servidor Minecraft está aberto e pronto para jogar!"
+      color: "#00FF00"
+    stopping:
+      title: "❌ Servidor a Encerrar"
+      description: "O servidor Minecraft está a encerrar."
+      color: "#FF0000"
+    maintenance-on:
+      title: "🔧 Modo de Manutenção Ativado"
+      description: "O servidor está agora em modo de manutenção.\n**Razão:** {reason}"
+      color: "#FF8C00"
+    maintenance-off:
+      title: "✅ Modo de Manutenção Desativado"
+      description: "O servidor já não está em modo de manutenção. Bem-vindos de volta!"
+      color: "#00FF00"
+
+  embed:
+    title: "📊 Estado do Servidor"
+    field-status: "Estado"
+    field-players: "Jogadores Online"
+    field-tps: "TPS"
+    field-version: "Versão"
+    field-ip: "IP do Servidor"
+    field-maintenance: "Manutenção"
+    field-reason: "Razão"
+    value-online: "🟢 Online"
+    value-offline: "🔴 Offline"
+    value-maintenance: "🔧 Manutenção"
+    value-no-reason: "Nenhuma razão fornecida"
+    value-unknown: "Desconhecido"
+    footer: "Última atualização"
+
+  presence:
+    online: "com {online}/{max} jogadores"
+    maintenance: "🔧 Modo de Manutenção"
+    starting: "Servidor a iniciar..."

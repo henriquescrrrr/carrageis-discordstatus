@@ -1,0 +1,18 @@
+name: DiscordStatus
+version: '${version}'
+main: pt.henrique.discordStatus.DiscordStatus
+api-version: '1.21'
+description: Discord server status integration for Minecraft
+author: Henrique
+softdepend:
+  - MaintenancePlugin
+commands:
+  discordstatus:
+    description: DiscordStatus admin commands
+    usage: /<command> [reload|status|test]
+    permission: discordstatus.admin
+    aliases: [ds]
+permissions:
+  discordstatus.admin:
+    description: Allows managing DiscordStatus plugin
+    default: op

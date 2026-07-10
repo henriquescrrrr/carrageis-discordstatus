@@ -1,0 +1,74 @@
+# DiscordStatus - English (US) Language File
+prefix: "&8[&bDiscordStatus&8]&r "
+
+# Console messages
+console:
+  enabled: "DiscordStatus enabled successfully!"
+  disabled: "DiscordStatus disabled."
+  reload-success: "Configuration reloaded from config.yml."
+  bot-starting: "Starting Discord bot..."
+  bot-connected: "Discord bot connected as {bot_name}!"
+  bot-disconnected: "Discord bot disconnected."
+  bot-error: "Discord bot error: {error}"
+  token-missing: "Bot token not set in config.yml. Set bot.token and run /discordstatus reload"
+  channel-missing: "Channel ID not set in config.yml. Set bot.channelId and run /discordstatus reload"
+  maintenance-reflection: "Using reflection API for maintenance detection."
+  maintenance-file: "Using state.yml fallback for maintenance detection."
+  maintenance-none: "No maintenance plugin detected. Maintenance features disabled."
+
+# In-game admin messages
+commands:
+  no-permission: "&cYou don't have permission to use this command."
+  reloading: "&eReloading..."
+  reload-success: "&aDiscordStatus configuration reloaded!"
+  reload-fail: "&cFailed to reload configuration: {error}"
+  status-sent: "&aStatus embed sent/updated in Discord."
+  test-sent: "&aTest message sent to Discord channel."
+  bot-not-connected: "&cBot is not connected."
+  usage: "&eUsage: /discordstatus <reload|status|test>"
+  unknown: "&cUnknown subcommand. Use: reload, status, test"
+
+# Discord bot messages (used as fallback if config.yml templates are missing)
+discord:
+  lifecycle:
+    starting:
+      title: "🔄 Server Starting"
+      description: "The Minecraft server is starting up..."
+      color: "#FFA500"
+    ready:
+      title: "✅ Server Online"
+      description: "The Minecraft server is now open and ready to play!"
+      color: "#00FF00"
+    stopping:
+      title: "❌ Server Closing"
+      description: "The Minecraft server is shutting down."
+      color: "#FF0000"
+    maintenance-on:
+      title: "🔧 Maintenance Mode Enabled"
+      description: "The server is now in maintenance mode.\n**Reason:** {reason}"
+      color: "#FF8C00"
+    maintenance-off:
+      title: "✅ Maintenance Mode Disabled"
+      description: "The server is no longer in maintenance mode. Welcome back!"
+      color: "#00FF00"
+
+  embed:
+    title: "📊 Server Status"
+    field-status: "Status"
+    field-players: "Players Online"
+    field-tps: "TPS"
+    field-version: "Version"
+    field-ip: "Server IP"
+    field-maintenance: "Maintenance"
+    field-reason: "Reason"
+    value-online: "🟢 Online"
+    value-offline: "🔴 Offline"
+    value-maintenance: "🔧 Maintenance"
+    value-no-reason: "No reason provided"
+    value-unknown: "Unknown"
+    footer: "Last updated"
+
+  presence:
+    online: "with {online}/{max} players"
+    maintenance: "🔧 Maintenance Mode"
+    starting: "Server starting..."
