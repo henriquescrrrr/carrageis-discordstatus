@@ -99,7 +99,7 @@ public class PluginConfig {
         presenceTemplate = cfg.getString("presence.template", "with {online}/{max} players");
 
         // Embed design
-        embedTitle = cfg.getString("embed.title", "📊 Server Status");
+        embedTitle = cfg.getString("embed.title", "Server Status");
         embedColor = cfg.getString("embed.color", "#00FF00");
         embedFooter = cfg.getString("embed.footer", "Last updated");
         embedThumbnailUrl = cfg.getString("embed.thumbnailUrl", "");

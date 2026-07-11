@@ -32,7 +32,7 @@ commands:
 discord:
   lifecycle:
     starting:
-      title: "🔄 Servidor a Iniciar"
+      title: "Servidor a Iniciar"
       description: "O servidor Minecraft está a iniciar..."
       color: "#FFA500"
     ready:
@@ -44,7 +44,7 @@ discord:
       description: "O servidor Minecraft está a encerrar."
       color: "#FF0000"
     maintenance-on:
-      title: "🔧 Modo de Manutenção Ativado"
+      title: "Modo de Manutenção Ativado"
       description: "O servidor está agora em modo de manutenção.\n**Razão:** {reason}"
       color: "#FF8C00"
     maintenance-off:
@@ -53,7 +53,7 @@ discord:
       color: "#00FF00"
 
   embed:
-    title: "📊 Estado do Servidor"
+    title: "Estado do Servidor"
     field-status: "Estado"
     field-players: "Jogadores Online"
     field-tps: "TPS"
@@ -61,14 +61,14 @@ discord:
     field-ip: "IP do Servidor"
     field-maintenance: "Manutenção"
     field-reason: "Razão"
-    value-online: "🟢 Online"
-    value-offline: "🔴 Offline"
-    value-maintenance: "🔧 Manutenção"
+    value-online: "Online"
+    value-offline: "Offline"
+    value-maintenance: "Manutenção"
     value-no-reason: "Nenhuma razão fornecida"
     value-unknown: "Desconhecido"
     footer: "Última atualização"
 
   presence:
     online: "com {online}/{max} jogadores"
-    maintenance: "🔧 Modo de Manutenção"
+    maintenance: "Modo de Manutenção"
     starting: "Servidor a iniciar..."

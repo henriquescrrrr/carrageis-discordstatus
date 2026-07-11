@@ -51,7 +51,7 @@ presence:
 
 # ─── Status Embed Design ─────────────────────────────────────────────────────
 embed:
-  title: "📊 Server Status"
+  title: "Server Status"
   color: "#00FF00"
   footer: "Last updated"
   # Optional thumbnail URL (leave empty for none)
@@ -61,23 +61,23 @@ embed:
 # Placeholders: {reason}, {server_ip}, {online}, {max}
 templates:
   starting:
-    title: "🔄 Server Starting"
+    title: "Server Starting"
     description: "The Minecraft server is starting up..."
     color: "#FFA500"
   ready:
-    title: "✅ Server Online"
+    title: "Server Online"
     description: "The Minecraft server is now open and ready to play!"
     color: "#00FF00"
   stopping:
-    title: "❌ Server Closing"
+    title: "Server Closing"
     description: "The Minecraft server is shutting down."
     color: "#FF0000"
   maintenance-on:
-    title: "🔧 Maintenance Mode Enabled"
+    title: "Maintenance Mode Enabled"
     description: "The server is now in maintenance mode.\n**Reason:** {reason}"
     color: "#FF8C00"
   maintenance-off:
-    title: "✅ Maintenance Mode Disabled"
+    title: "Maintenance Mode Disabled"
     description: "The server is no longer in maintenance mode. Welcome back!"
     color: "#00FF00"
 

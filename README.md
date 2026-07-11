@@ -62,14 +62,14 @@ Start your server. You should see:
 
 ## Features
 
-- 🤖 Discord bot starts/stops with the Minecraft server
-- 📊 **Single persistent status embed** — edits one message, no spam
-- 📝 Lifecycle messages: Starting → Ready ✅ → Shutdown ❌
-- 🔧 Maintenance detection (MaintenancePlugin reflection + state.yml fallback)
-- 🎮 Discord presence showing player count
-- ⚡ `/status` slash command
-- 🌍 Localization: en_US + pt_PT
-- 🎨 Fully customizable embeds, colors, templates in config.yml
+Discord bot starts/stops with the Minecraft server
+**Single persistent status embed** — edits one message, no spam
+Lifecycle messages: Starting → Ready → Shutdown
+Maintenance detection (MaintenancePlugin reflection + state.yml fallback)
+Discord presence showing player count
+`/status` slash command
+Localization: en_US + pt_PT
+Fully customizable embeds, colors, templates in config.yml
 
 ---
 
@@ -104,30 +104,30 @@ presence:
   template: "with {online}/{max} players"
 
 embed:
-  title: "📊 Server Status"
+  title: "Server Status"
   color: "#00FF00"
   footer: "Last updated"
   thumbnailUrl: ""
 
 templates:
   starting:
-    title: "🔄 Server Starting"
+    title: "Server Starting"
     description: "The Minecraft server is starting up..."
     color: "#FFA500"
   ready:
-    title: "✅ Server Online"
+    title: "Server Online"
     description: "The Minecraft server is now open and ready to play!"
     color: "#00FF00"
   stopping:
-    title: "❌ Server Closing"
+    title: "Server Closing"
     description: "The Minecraft server is shutting down."
     color: "#FF0000"
   maintenance-on:
-    title: "🔧 Maintenance Mode Enabled"
+    title: "Maintenance Mode Enabled"
     description: "Maintenance mode.\n**Reason:** {reason}"
     color: "#FF8C00"
   maintenance-off:
-    title: "✅ Maintenance Mode Disabled"
+    title: "Maintenance Mode Disabled"
     description: "Maintenance over. Welcome back!"
     color: "#00FF00"
 

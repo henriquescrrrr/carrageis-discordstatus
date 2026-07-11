@@ -32,7 +32,7 @@ commands:
 discord:
   lifecycle:
     starting:
-      title: "🔄 Server Starting"
+      title: "Server Starting"
       description: "The Minecraft server is starting up..."
       color: "#FFA500"
     ready:
@@ -44,7 +44,7 @@ discord:
       description: "The Minecraft server is shutting down."
       color: "#FF0000"
     maintenance-on:
-      title: "🔧 Maintenance Mode Enabled"
+      title: "Maintenance Mode Enabled"
       description: "The server is now in maintenance mode.\n**Reason:** {reason}"
       color: "#FF8C00"
     maintenance-off:
@@ -53,7 +53,7 @@ discord:
       color: "#00FF00"
 
   embed:
-    title: "📊 Server Status"
+    title: "Server Status"
     field-status: "Status"
     field-players: "Players Online"
     field-tps: "TPS"
@@ -61,14 +61,14 @@ discord:
     field-ip: "Server IP"
     field-maintenance: "Maintenance"
     field-reason: "Reason"
-    value-online: "🟢 Online"
-    value-offline: "🔴 Offline"
-    value-maintenance: "🔧 Maintenance"
+    value-online: "Online"
+    value-offline: "Offline"
+    value-maintenance: "Maintenance"
     value-no-reason: "No reason provided"
     value-unknown: "Unknown"
     footer: "Last updated"
 
   presence:
     online: "with {online}/{max} players"
-    maintenance: "🔧 Maintenance Mode"
+    maintenance: "Maintenance Mode"
     starting: "Server starting..."

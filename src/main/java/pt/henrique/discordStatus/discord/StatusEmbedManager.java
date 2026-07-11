@@ -186,7 +186,7 @@ public class StatusEmbedManager {
 
         // Maintenance fields
         if (maintenance) {
-            builder.addField(lang.getRaw("discord.embed.field-maintenance"), "✅", true);
+            builder.addField(lang.getRaw("discord.embed.field-maintenance"), "✔", true);
             String reasonDisplay = (reason != null && !reason.isEmpty())
                     ? reason : lang.getRaw("discord.embed.value-no-reason");
             builder.addField(clamp(lang.getRaw("discord.embed.field-reason"), MessageEmbed.TITLE_MAX_LENGTH),
