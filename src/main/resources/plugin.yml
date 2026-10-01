@@ -1,7 +1,7 @@
 name: DiscordStatus
 version: '${version}'
 main: pt.henrique.discordStatus.DiscordStatus
-api-version: '1.21'
+api-version: "26.3"
 description: Discord server status integration for Minecraft
 author: Henrique
 softdepend:

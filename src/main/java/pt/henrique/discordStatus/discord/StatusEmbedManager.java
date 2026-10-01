@@ -3,7 +3,9 @@ package pt.henrique.discordStatus.discord;
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.entities.MessageEmbed;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
+import net.dv8tion.jda.api.exceptions.ErrorResponseException;
 import net.dv8tion.jda.api.interactions.commands.SlashCommandInteraction;
+import net.dv8tion.jda.api.requests.ErrorResponse;
 import pt.henrique.discordStatus.DiscordStatus;
 import pt.henrique.discordStatus.config.PluginConfig;
 import pt.henrique.discordStatus.i18n.LangManager;
@@ -21,6 +23,10 @@ public class StatusEmbedManager {
 
     private final DiscordStatus plugin;
     private volatile String statusMessageId;
+    /** Set while the embed edit is failing, so an outage logs one line rather than one per interval. */
+    private volatile boolean editFailureReported = false;
+    /** Same, for a channel ID that does not resolve. */
+    private volatile boolean channelMissingReported = false;
 
     public StatusEmbedManager(DiscordStatus plugin) {
         this.plugin = plugin;
@@ -85,17 +91,35 @@ public class StatusEmbedManager {
         } else {
             // EDIT_EXISTING (default)
             if (statusMessageId != null) {
+                // Repost ONLY when Discord says the message is gone. Treating every failure as
+                // "message missing" made a lost permission, a rate-limit exhaustion or a Discord
+                // 5xx post a brand new status embed on every interval, which is exactly the
+                // channel spam this class exists to prevent. Everything else is logged and the
+                // next interval retries the edit against the same message.
                 channel.editMessageEmbedsById(statusMessageId, embed).queue(
-                        success -> {},
+                        success -> editFailureReported = false,
                         error -> {
-                            plugin.getLogger().info("Status message not found, creating new one.");
-                            sendNewStatusMessage(channel, embed);
+                            if (isUnknownMessage(error)) {
+                                plugin.getLogger().info("Status message no longer exists, creating a new one.");
+                                sendNewStatusMessage(channel, embed);
+                            } else if (!editFailureReported) {
+                                // Once per outage, not once per interval.
+                                editFailureReported = true;
+                                plugin.getLogger().log(Level.WARNING,
+                                        "Failed to edit the status embed; keeping the existing message and "
+                                                + "retrying on the next interval", error);
+                            }
                         }
                 );
             } else {
                 sendNewStatusMessage(channel, embed);
             }
         }
+    }
+
+    private static boolean isUnknownMessage(Throwable error) {
+        return error instanceof ErrorResponseException ere
+                && ere.getErrorResponse() == ErrorResponse.UNKNOWN_MESSAGE;
     }
 
     /**
@@ -186,7 +210,8 @@ public class StatusEmbedManager {
 
         // Maintenance fields
         if (maintenance) {
-            builder.addField(lang.getRaw("discord.embed.field-maintenance"), "✔", true);
+            builder.addField(lang.getRaw("discord.embed.field-maintenance"),
+                    lang.getRaw("discord.embed.value-yes"), true);
             String reasonDisplay = (reason != null && !reason.isEmpty())
                     ? reason : lang.getRaw("discord.embed.value-no-reason");
             builder.addField(clamp(lang.getRaw("discord.embed.field-reason"), MessageEmbed.TITLE_MAX_LENGTH),
@@ -275,7 +300,15 @@ public class StatusEmbedManager {
 
         TextChannel channel = botManager.getJda().getTextChannelById(channelId);
         if (channel == null) {
-            plugin.getLogger().warning("Could not find Discord channel with ID: " + channelId);
+            // getChannel() is called on every update interval, so an unresolvable ID would
+            // otherwise print the same warning every few seconds for the life of the server.
+            if (!channelMissingReported) {
+                channelMissingReported = true;
+                plugin.getLogger().warning("Could not find Discord channel with ID: " + channelId
+                        + " - check bot.channelId and that the bot can see the channel.");
+            }
+        } else {
+            channelMissingReported = false;
         }
         return channel;
     }
