@@ -184,6 +184,6 @@ Console tells you which method is active on startup.
 
 ## Requirements
 
-- Paper or Purpur **1.21.x**
-- Java **21**
+- Paper or Purpur **26.4 and 26.4.1**
+- Java **25**
 - Discord bot with Send Messages + Embed Links permissions
